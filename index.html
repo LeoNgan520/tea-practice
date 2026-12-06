@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#214b3c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="茶習">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./assets/icon-180.png"><link rel="icon" href="./assets/icon-192.png">
+<title>茶習 · 離線題庫</title><style>:root{color-scheme:light;--paper:#f7f8f3;--surface:#fff;--ink:#20352c;--muted:#596a60;--line:#d8ded4;--green:#245440;--soft:#e9f0e9;--gold:#80582a;--warn:#fff2d7;--bad:#973e35;--badbg:#fbeae6;--good:#255d45;--goodbg:#e4f2e8;--nav:74px;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.55;font-variant-numeric:tabular-nums}
+:root[data-theme=dark]{color-scheme:dark;--paper:#141c19;--surface:#1d2923;--ink:#e6ede6;--muted:#b3c2b8;--line:#3e5146;--green:#b3d9b9;--soft:#293d30;--gold:#e3c28a;--warn:#423723;--bad:#ffc0b3;--badbg:#422d2b;--good:#b7e6c4;--goodbg:#253d30}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:var(--green)}::selection{background:#c1d8aa;color:#183425}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b78b43;outline-offset:3px}button:disabled{cursor:default;opacity:.5}button:active:enabled{transform:translateY(1px)}button{border:1px solid var(--line);border-radius:9px;background:var(--surface);min-height:46px;padding:9px 16px;font-weight:600}
+button:hover:enabled{border-color:var(--green)}.skip{position:absolute;left:12px;top:-100px;z-index:20;background:var(--surface);padding:12px}.skip:focus{top:8px}header{border-bottom:1px solid var(--line);background:var(--surface)}.header-inner,main{max-width:1080px;margin:auto}.header-inner{height:73px;display:flex;align-items:center;gap:45px;padding:0 34px}.brand{display:inline-flex;align-items:center;gap:10px;font:700 1.45rem/1.15 "Songti TC","PMingLiU","SimSun",serif;letter-spacing:.12em;background:transparent;border:0;padding:0}.brand img{border-radius:9px}.offline{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.82rem}.offline svg{width:16px;height:16px}.topnav,.bottomnav{display:flex;gap:8px}.navitem{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:0;color:var(--muted);font-size:.94rem}.navitem.current{color:var(--green);background:var(--soft)}.bottomnav{display:none}
+main{padding:34px 34px 72px}main:focus{outline:0}h1,h2,h3,p{margin:0}h1,h2,.hero h2,.bank-name,.question{font-family:"Songti TC","Noto Serif CJK TC","PMingLiU","SimSun",Georgia,serif}h1{font-size:2.05rem;letter-spacing:.035em;line-height:1.25}h2{font-size:1.42rem;letter-spacing:.03em}h3{font-size:1.03rem}p{line-height:1.65}.muted,small,.meta{color:var(--muted)}.meta,small{font-size:.87rem}.row,.pagehead,.sectionhead,.between,.inline,.controls,.navbuttons{display:flex;align-items:center;gap:12px}.pagehead,.between,.sectionhead{justify-content:space-between}.pagehead{margin-bottom:22px}.sectionhead{margin-bottom:12px}.sectionhead small{font-weight:500}.inline,.controls{flex-wrap:wrap}.icon{width:21px;height:21px;display:inline-block;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.hero{position:relative;overflow:hidden;border-radius:16px;background:#173a2f url('./assets/tea-table.webp') center center/cover;color:#fff;padding:34px 36px;min-height:195px;display:flex;align-items:center}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,41,32,.94),rgba(16,41,32,.70) 36%,transparent 69%)}.hero>div{position:relative;max-width:58%}.hero h2{color:#fffaf0;font-size:2.12rem;line-height:1.22;margin-bottom:8px;letter-spacing:.06em}.hero p{color:#e1e9dd;margin-bottom:20px}.hero button{color:#254332;background:#f3f0dc;border-color:transparent;padding-inline:21px}.hero button svg{width:16px;margin-right:5px}.homegrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;margin-top:28px}.panel,.list{background:var(--surface);border:1px solid var(--line);border-radius:13px}.list{overflow:hidden}.listrow{min-height:77px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);display:flex;align-items:center;gap:14px;text-align:left;padding:15px 18px}.listrow:last-child{border-bottom:0}.listrow:hover:enabled,.navitem:hover:enabled{background:var(--soft)}.listrow>span:nth-child(2){flex:1}.listrow small{display:block;font-weight:400}.bank-name{display:block;font-size:1.11rem;letter-spacing:.035em}.tileicon{width:43px;height:43px;background:var(--soft);color:var(--green);border-radius:10px;display:grid;place-items:center}.tileicon.warm{background:var(--warn);color:var(--gold)}.tileicon.grey{background:var(--paper);color:var(--muted)}.chev{color:var(--muted);width:16px}.panel{padding:21px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:21px}.stat+ .stat{border-left:1px solid var(--line);padding-left:16px}.stat b{display:block;font:600 1.7rem/1.4 Georgia,serif;letter-spacing:-.035em}.stat span{font-size:.86rem;color:var(--muted)}.meter{height:7px;background:var(--soft);border-radius:7px;overflow:hidden;margin:9px 0 0}.meter i{height:100%;display:block;background:var(--green);border-radius:inherit}.reviewlink{margin-top:18px;padding:14px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent}.primary{background:var(--green);color:var(--surface);border-color:var(--green)}[data-theme=dark] .primary{color:#12271a}.quiet{border:0;background:transparent;color:var(--green);padding:6px 8px}.danger{color:var(--bad)}.narrow{max-width:735px;margin:auto}.stack>*+*{margin-top:18px}.field{display:flex;flex-direction:column;gap:6px;font-size:.93rem;font-weight:600}.field input,.field textarea,.field select,select.filter{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 12px;min-height:46px;font-size:1rem;font-weight:400;caret-color:var(--green)}textarea{resize:vertical;line-height:1.6}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.chipset{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:.9rem;color:var(--muted);background:var(--surface);min-height:44px;padding:8px 13px}.chip.on{background:var(--soft);border-color:var(--green);color:var(--green)}.badge{color:var(--green);background:var(--soft);font-size:.81rem;line-height:1.45;padding:3px 8px;border-radius:5px}.badge.warn,.notice{background:var(--warn);color:var(--gold)}.notice{padding:13px 15px;border-radius:9px}.tagline{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.block{display:block;width:100%}.question{margin:15px 0 22px;font-size:1.42rem;line-height:1.68;white-space:pre-wrap;font-weight:600}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.choices{display:grid;gap:9px}.choice{display:flex;gap:12px;align-items:baseline;width:100%;padding:13px 15px;text-align:left;font-size:1.05rem;font-weight:500}.choice b{font:600 1rem/1.65 Georgia,serif;color:var(--muted)}.choice:disabled{opacity:1}.choice.correct,.feedback.good{background:var(--goodbg);color:var(--good);border-color:var(--good)}.choice.wrong,.feedback.bad{background:var(--badbg);color:var(--bad);border-color:var(--bad)}.feedback{padding:14px 16px;border-radius:8px;margin-top:13px}.feedback small{color:inherit}.navbuttons{margin-top:18px}.navbuttons>*{flex:1}.details-line{border-top:1px solid var(--line);padding-top:12px}.details-line summary,details summary{padding:8px 0;cursor:pointer;font-weight:600;color:var(--green)}.source{border-top:1px solid var(--line);padding:10px 0;font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}.images{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.images figure{margin:0;max-width:100%}.images img{max-width:100%;height:auto;display:block;margin:auto}.images figcaption{font-size:.85rem;color:var(--muted)}.sectiongap{margin-top:22px}.settingsrow{padding:15px 0;border-top:1px solid var(--line)}.settingsrow:first-of-type{border-top:0}.settingsrow p{font-size:.92rem;color:var(--muted);margin:3px 0 9px}.empty{text-align:center;padding:32px 18px}.empty p{margin:10px 0 20px}.check{display:inline-flex;gap:6px;align-items:center;min-height:44px}.check input{width:18px;height:18px;accent-color:var(--green)}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);border-radius:9px;max-width:90vw;width:max-content;padding:9px 16px;z-index:10;pointer-events:none}#toast:empty{display:none}.count{font-family:Georgia,serif}.sub{margin:5px 0 0;color:var(--muted)}.spaced{margin-top:12px}.date{display:flex;align-items:center;gap:7px}.date svg{width:16px}.foot-action{margin-top:18px}.settingsrow:last-child{padding-bottom:0}main{overflow-wrap:anywhere}figure img{border-radius:5px}
+@media(max-width:720px){.header-inner{height:58px;gap:14px;padding:0 20px}.brand img{width:31px;height:31px}.brand{font-size:1.27rem}.topnav{display:none}.bottomnav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:4px 5px calc(4px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);z-index:4}.bottomnav .navitem{flex-direction:column;gap:2px;min-height:48px;background:transparent;padding:3px;font-size:.77rem}.bottomnav .current{font-weight:750}.bottomnav .current .icon{stroke-width:2.2}main{padding:23px 18px calc(88px + env(safe-area-inset-bottom))}.pagehead{margin-bottom:15px}h1{font-size:1.7rem}h2{font-size:1.25rem}.hero{min-height:181px;padding:22px 19px;background-position:62% center}.hero:before{background:linear-gradient(90deg,rgba(16,41,32,.95),rgba(16,41,32,.73) 45%,rgba(16,41,32,.03) 83%)}.hero>div{max-width:78%}.hero h2{font-size:1.72rem}.hero p{font-size:.9rem;margin-bottom:15px}.homegrid{grid-template-columns:1fr;margin-top:20px;gap:20px}.panel{padding:16px}.listrow{padding:12px 14px;min-height:66px}.sectionhead{margin-bottom:8px}.grid3{grid-template-columns:1fr 1fr}.grid2{gap:10px}.date{font-size:.76rem}.stat b{font-size:1.55rem}.question{font-size:1.27rem}.reviewlink{margin-top:12px}.header-inner .offline{font-size:.76rem}#toast{bottom:calc(72px + env(safe-area-inset-bottom))}.sectiongap{margin-top:18px}}
+@media(max-width:355px){.grid2,.grid3{grid-template-columns:1fr}.hero>div{max-width:90%}.date svg{display:none}.chip{padding:7px 10px}.header-inner{padding:0 14px}}
+#study-card .choice { touch-action:pan-y pinch-zoom }
+</style></head>
+<body><a class="skip" href="#main">跳至主要內容</a><header><div class="header-inner"><button class="brand" data-act="home" aria-label="茶習首頁"><img src="./assets/icon-180.png" alt="" width="36" height="36"><span>茶習</span></button><nav class="topnav" aria-label="主要導覽"></nav><div class="offline" role="status" id="offline">正在準備離線資料</div></div></header>
+<main id="main" tabindex="-1"><h1>正在開啟題庫…</h1></main><nav class="bottomnav" aria-label="手機導覽"></nav>
+<div id="toast" role="status" aria-live="polite"></div><input hidden id="import-file" type="file" accept=".json,application/json">
+<script>'use strict';
+const BANKS=['茶藝師','評茶員理論','評茶員實操'], LEVELS=['三級','四級','五級'];
+const TYPES={tf:'判斷題',single:'單選題',fill:'填空題',short:'問答題'};
+const MODES={order:'順序練習',random:'隨機練習',wrong:'錯題本',star:'收藏',doubt:'有疑題'};
+const FLAGS=['收藏','有疑','需看圖','有筆記'], DAY=86400000;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const plain=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const uuid=()=>crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const defaults=()=>({family:'全部',bank:'全部',level:'全部',type:'全部',mode:'order',flags:[]});
+const fresh=()=>({createdAt:Date.now(),lastExport:0,progress:{},overlay:{},custom:{},resolved:{},session:null,filters:defaults(),theme:'auto'});
+let bank, base, db, state, effective, ordered, page='home', edit=null, returnPage='practice', setup, errorPage=0, busy=false;
+let offlineState='正在準備離線資料',canOffline=false,registration=null,waitingUpdate=false;
+const bus='BroadcastChannel' in window?new BroadcastChannel('cha-study-'+location.pathname.replace(/index\.html$/,'')):null;
+const storageName='cha-study:'+new URL('./',location.href).pathname;
+const sysTheme=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){document.documentElement.dataset.theme=(state?.theme==='auto'||!state)?(sysTheme.matches?'dark':'light'):state.theme}
+sysTheme.addEventListener?.('change',applyTheme);applyTheme();
+function openDB(){
+ return new Promise((ok,fail)=>{const r=indexedDB.open(storageName,1);r.onupgradeneeded=()=>r.result.createObjectStore('app');r.onerror=()=>fail(r.error);r.onsuccess=()=>ok(r.result)});
+}
+function transact(fn){
+ return new Promise((ok,fail)=>{
+  const tx=db.transaction('app','readwrite'), store=tx.objectStore('app'),r=store.get('data');let next,error;
+  r.onsuccess=()=>{try{next=r.result||fresh();fn(next);store.put(next,'data')}catch(e){error=e;tx.abort()}};
+  tx.oncomplete=()=>{state=next;indexQuestions();applyTheme();bus?.postMessage('saved');ok()};
+  tx.onabort=tx.onerror=()=>fail(error||tx.error||new Error('無法儲存本機資料。'));
+ });
+}
+async function refreshState(){const r=db.transaction('app').objectStore('app').get('data');await new Promise((ok,fail)=>{r.onsuccess=ok;r.onerror=fail});if(r.result){state=r.result;indexQuestions();applyTheme()}}
+function indexQuestions(){
+ effective=new Map();ordered=[];
+ for(const raw of [...bank.questions,...Object.values(state.custom)]){
+  if(effective.has(raw.id))continue;
+  const q={...raw,...state.overlay[raw.id]};effective.set(q.id,q);ordered.push(q);
+ }
+}
+function baseQuestion(id){return base.get(id)||state.custom[id]}
+function flags(q){const t=new Set(q.tags||[]);if(q.needsImage)t.add('需看圖');if(q.note?.trim())t.add('有筆記');return t}
+function contexts(q){return (q.sources?.length?q.sources:[q]).map(s=>({bank:s.bank??q.bank,level:s.level??q.level,set:s.set??q.set}))}
+function selected(q,f){
+ const family=f.family==='全部'||(v=>v==='茶藝師'?f.family==='茶藝師':f.family==='評茶員');
+ if(!contexts(q).some(c=>(family===true||family(c.bank))&&(f.bank==='全部'||f.bank===c.bank)&&(f.level==='全部'||f.level===c.level)))return false;
+ if(f.type!=='全部'&&q.type!==f.type)return false;
+ const t=flags(q);if(!f.flags.every(z=>t.has(z)))return false;
+ return (f.mode!=='wrong'||state.progress[q.id]?.inWrong)&&(f.mode!=='star'||t.has('收藏'))&&(f.mode!=='doubt'||t.has('有疑'));
+}
+function stats(items){
+ let attempted=0,tries=0,correct=0,wrong=0,due=0,dueToday=0;
+ const now=Date.now(),endToday=new Date(now).setHours(23,59,59,999);
+ for(const q of items){const p=state.progress[q.id];if(!p)continue;if(p.attempts)attempted++;tries+=p.attempts;correct+=p.correct;if(p.inWrong){wrong++;if(p.due<=now)due++;if(p.due<=endToday)dueToday++}}
+ return {attempted,tries,correct,wrong,due,dueToday,rate:tries?Math.round(100*correct/tries)+'%':'—',coverage:items.length?Math.round(attempted*100/items.length):0};
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeQueue(f){
+ const items=ordered.filter(q=>selected(q,f));
+ if(f.mode==='random')shuffle(items);
+ if(f.mode==='wrong'){const now=Date.now();items.sort((a,b)=>{const x=state.progress[a.id],y=state.progress[b.id];return Number(y.due<=now)-Number(x.due<=now)||(1-y.correct/y.attempts)-(1-x.correct/x.attempts)||x.due-y.due})}
+ return items.map(q=>q.id);
+}
+function active(){return effective.get(state.session?.ids[state.session?.index])}
+function record(st,id,ok,mode,now){
+ const p=st.progress[id]??={attempts:0,correct:0,lastAt:0,box:0,inWrong:false,everWrong:false,due:0};
+ p.attempts++;if(ok)p.correct++;p.lastAt=now;
+ if(!ok){p.box=0;p.inWrong=true;p.everWrong=true;p.due=now}
+ else if(mode==='wrong'&&p.inWrong){if(p.box===3){p.inWrong=false;p.due=0}else{p.box++;const d=new Date(now);d.setDate(d.getDate()+[0,1,3,7][p.box]);p.due=d.getTime()}}
+}
+function setOverlay(st,id,patch){
+ const raw=base.get(id)||st.custom[id];if(!raw)throw Error('找不到題目。');
+ const changes={...st.overlay[id]};for(const [k,v] of Object.entries(patch)){if(same(v,raw[k]??(k==='note'?'':undefined)))delete changes[k];else changes[k]=v}
+ if(Object.keys(changes).length)st.overlay[id]=changes;else delete st.overlay[id];
+}
+function letter(i){return String.fromCharCode(65+i)}
+function objective(q){return q.type==='tf'||q.type==='single'}
+function answerText(q){if(!q.answer)return '原卷未提供完整答案';if(!objective(q))return q.answer;const i=q.answer.charCodeAt(0)-65;return `${q.answer} · ${q.options[i]??'選項待核對'}`}
+function stamp(t){return t?new Date(t).toLocaleString('zh-Hant',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'尚無紀錄'}
+function shortSource(s){return [s.file||'自建題目',s.page?`第 ${s.page}${s.pageEnd&&s.pageEnd!==s.page?'–'+s.pageEnd:''} 頁`:'',s.level,s.set,s.number!=null?`第 ${s.number} 題${s.numberInferred?'（依序補號）':''}`:s.ordinal?`原卷順序 ${s.ordinal}`:''].filter(Boolean).join(' · ')}
+function toast(msg){const t=$('#toast');t.textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.textContent='',3800)}
+function changePage(to){page=to;render();window.scrollTo(0,0);$('#main').focus({preventScroll:true})}
+function alertError(e){console.error(e);alert('操作未完成。'+(e?.message||String(e)))}
+
+const paths={
+ home:'M3 10.5 12 3l9 7.5M5 10v10h5v-6h4v6h5V10',
+ book:'M3 4.5c3-1 6-.5 9 1.8 3-2.3 6-2.8 9-1.8v14c-3-1-6-.5-9 1.8-3-2.3-6-2.8-9-1.8zM12 6.3v14',
+ review:'M4 10a8 8 0 1 1 1 7M4 4v6h6M12 8v5l3 2',
+ settings:'M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6',
+ cup:'M4 9h13v4a6.5 6.5 0 0 1-13 0zM17 9h2a2.5 2.5 0 0 1 0 5h-2M3 21h16M7 6c-2-2 2-2 0-4m5 4c-2-2 2-2 0-4',
+ leaf:'M19 3C10 3 3 7 4 13c.7 4 5 6 8.5 4C18 14 19 8 19 3zM3 21l11-13',
+ exam:'M5 4h14v16H5zM8 8h8M8 12h8M8 16h4',
+ chevron:'m9 5 7 7-7 7',offline:'M7 17H6a4 4 0 0 1-.6-7.95 6 6 0 0 1 11.5-1.6 4.8 4.8 0 0 1 1.2 9.4M9 16l2.5 2.5 4.5-5',
+ calendar:'M4 6h16v14H4zM8 3v5m8-5v5M4 11h16',
+ play:'m7 4 12 8-12 8z',star:'m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9z',
+ edit:'M4 20l4.5-1 12-12-3.5-3.5-12 12zM14.5 6.5l3.5 3.5',
+ check:'m4 12 5 5L20 6',warn:'M12 4 2.5 20h19zM12 9v5m0 3v.1',note:'M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5'
+};
+function icon(n,cls=''){return `<svg aria-hidden="true" viewBox="0 0 24 24" class="icon ${cls}"><path d="${paths[n]}"/></svg>`}
+const act=(label,key,cls='',v='',attrs='')=>`<button type="button" data-act="${key}" data-v="${esc(v)}" class="${cls}" ${attrs}>${label}</button>`;
+const opt=(val,label,yes)=>`<option value="${esc(val)}"${yes?' selected':''}>${esc(label)}</option>`;
+const select=(name,label,entries,value)=>`<label class="field">${esc(label)}<select name="${name}">${entries.map(([v,l])=>opt(v,l,v===value)).join('')}</select></label>`;
+const items=a=>a.map(v=>[v,v]);
+const head=(title,other='')=>`<div class="pagehead"><h1>${esc(title)}</h1>${other}</div>`;
+const meter=(n,label)=>`<div class="meter" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n}"><i style="width:${n}%"></i></div>`;
+const pane=(title,body)=>`<section><div class="sectionhead"><h2>${title}</h2></div><div class="panel">${body}</div></section>`;
+function nav(){
+ const current=page==='home'?'home':page==='settings'||page==='errors'?'settings':page==='setup'&&setup?.mode==='wrong'||page==='practice'&&state.session?.mode==='wrong'?'wrong':'setup';
+ const buttons=[['home','home','首頁'],['setup','book','練習'],['wrong','review','錯題本'],['settings','settings','設定']].map(([key,ic,name])=>act(icon(ic)+name,key,'navitem'+(key===current?' current':''),'',key===current?'aria-current="page"':'')).join('');
+ document.querySelectorAll('.topnav,.bottomnav').forEach(n=>n.innerHTML=buttons);
+ $('#offline').innerHTML=(canOffline?icon('offline'):'')+esc(offlineState);
+}
+function homeView(){
+ const s=stats(ordered),ses=state.session, resume=!!active()&&!ses.finished;
+ const rows=BANKS.map((b,i)=>{const qs=ordered.filter(q=>contexts(q).some(c=>c.bank===b)),bs=stats(qs);
+ return act(`<span class="tileicon ${['','warm','grey'][i]}">${icon(['cup','exam','leaf'][i])}</span><span><b class="bank-name">${b}</b><small>${qs.length} 題　·　正確率 ${bs.rate}</small></span>${icon('chevron','chev')}`,'bank','listrow',b)}).join('');
+ const date=new Intl.DateTimeFormat('zh-Hant',{month:'long',day:'numeric',weekday:'short'}).format(new Date());
+ return head('學習總覽',`<span class="meta date">${icon('calendar')}${esc(date)}</span>`)+
+ `<section class="hero"><div><h2>${resume?'接續上次練習':'全題庫練習'}</h2><p>${resume?`${MODES[ses.mode]} · 第 ${ses.index+1} / ${ses.ids.length} 題`:`共 ${ordered.length} 題，依序練完整套題庫。`}</p>${act(icon('play')+(resume?'繼續練習':'開始練習'),resume?'resume':'start-all')}</div></section>
+ <div class="homegrid"><section><div class="sectionhead"><h2>我的題庫</h2><small>按題庫練習</small></div><div class="list">${rows}</div></section>
+ ${pane('學習進度',`<div class="stats">${[['總題數',ordered.length],['已做題數',s.attempted],['正確率',s.rate]].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div><div class="between meta"><span>全庫完成度</span><b>${s.coverage}%</b></div>${meter(s.coverage,'全庫完成度')}${act(`<span>${icon('review')} 今日到期錯題</span><b>${s.dueToday} 題 ${icon('chevron','chev')}</b>`,'wrong','reviewlink')}`)}</div>
+ ${(Date.now()-(state.lastExport||state.createdAt)>7*DAY)?`<div class="notice sectiongap">已超過 7 天未匯出備份。${act('備份資料','settings','quiet')}</div>`:''}`;
+}
+function setupView(){
+ const f=setup, list=ordered.filter(q=>selected(q,f)),ss=stats(list);
+ const banks=f.family==='評茶員'?['全部',...BANKS.slice(1)]:f.family==='全部'?['全部',...BANKS]:['全部','茶藝師'];
+ const chips=Object.entries(MODES).map(([k,v])=>act(v,'mode','chip'+(f.mode===k?' on':''),k,`aria-pressed="${f.mode===k}"`)).join('');
+ const flagsHtml=FLAGS.map(t=>act(t,'filter-flag','chip'+(f.flags.includes(t)?' on':''),t,`aria-pressed="${f.flags.includes(t)}"`)).join('');
+ return `<div class="narrow">${head(f.mode==='wrong'?'錯題本':'練習設定')}<div class="panel stack"><section><div class="sectionhead"><h2>練習模式</h2></div><div class="chipset">${chips}</div></section><div class="grid2">
+ ${select('family','題庫類別',items(['全部','茶藝師','評茶員']),f.family)}${select('bank','題庫',items(banks),f.bank)}
+ ${select('level','級別',items(['全部',...LEVELS]),f.level)}${select('type','題型',[['全部','全部'],...Object.entries(TYPES)],f.type)}</div>
+ <section><div class="sectionhead"><h3>標記篩選</h3><small>可複選</small></div><div class="chipset">${flagsHtml}</div></section>
+ <div class="details-line between"><span>${f.mode==='wrong'?`到期 ${ss.due} 題 · `:''}符合 <b>${list.length}</b> 題</span>${act('重設篩選','reset-filters','quiet')}</div>
+ ${f.mode==='wrong'?'<p class="meta">先練到期題，再依錯誤率排序。答對後逐次間隔 1、3、7 天複習。</p>':''}
+ ${!list.length?'<p class="notice">目前沒有符合條件的題目。可調整篩選或回到順序練習。</p>':''}
+ ${act('開始這輪練習','start','primary block','',list.length?'':'disabled')}</div></div>`;
+}
+function sourceDetails(q,showKey){
+ const p=state.progress[q.id],src=q.sources||[];
+ return `<details class="details-line"><summary>題目紀錄與出處（${src.length}）</summary><p class="meta">信心${esc(q.confidence)} · 已答 ${p?.attempts||0} 次 · 答對 ${p?.correct||0} 次${p?.everWrong?' · 曾錯':''}${p?.inWrong?` · 錯題箱 ${p.box} · 下次複習 ${stamp(p.due)}`:''}</p>${p?`<p class="meta">上次作答 ${stamp(p.lastAt)}</p>`:''}${src.map(s=>`<div class="source">${esc(shortSource(s))}${showKey&&s.note?'<br>'+esc(s.note):''}${showKey&&own(s,'answer')?`<br>原出處答案　${esc(s.answer||'未附')}${s.answerText?' · '+esc(s.answerText):''}`:''}${s.options?`<br>${s.options.map((o,i)=>esc(letter(i)+' '+o)).join('　')}`:''}${s.stem?'<br>'+esc(s.stem):''}</div>`).join('')}</details>`;
+}
+function pictureMarkup(q){return (q.images||[]).map(im=>`<figure><img src="./${esc(im.src)}" alt="${esc(im.alt)}"></figure>`).join('');}
+function questionView(){
+ const ses=state.session,q=active();if(!q)return `<div class="empty"><h2>請選擇練習範圍</h2>${act('選擇題庫','setup','primary spaced')}</div>`;
+ const r=ses.replies[q.id],draft=ses.drafts[q.id]||'',seen=ses.revealed[q.id]||r, rated=!!r,t=flags(q),last=ses.index===ses.ids.length-1;
+ const scope=contexts(q).map(c=>`${c.bank} · ${c.level}`).filter((s,i,a)=>a.indexOf(s)===i).join('／');
+
+ const images=pictureMarkup(q);
+ const badges=[TYPES[q.type],q.set,...[...t],...(state.overlay[q.id]?['已修改']:[]),...(q.id.startsWith('custom-')?['自建題']:[])];
+ let response='';
+ if(objective(q)){
+  response=`<div class="choices">${q.options.map((o,i)=>{const l=letter(i);let cls='choice';let marker='';if(r){if(l===r.key){cls+=' correct';marker=' ✓'}else if(l===r.choice){cls+=' wrong';marker=' ✕'}}return act(`<b>${l}${marker}</b><span lang="zh-Hans">${esc(o)}</span>`,'choice',cls,l,rated||!q.answer?'disabled':'')}).join('')}</div>`;
+ }else{
+  response=`<label class="field">你的作答（可留空）<textarea id="draft" rows="3" placeholder="寫下答案，或直接在心中作答" ${seen?'readonly':''}>${esc(draft)}</textarea></label>`;
+  if(!seen&&q.answer)response+=act('看答案','reveal','primary spaced');
+  if(seen&&q.answer){response+=`<div class="feedback good"><b>參考答案</b><p class="preserve" lang="zh-Hans">${esc(q.answer)}</p></div>`;if(!rated)response+=`<div class="navbuttons">${act('不會','self','','no')}${act('會','self','primary','yes')}</div>`}
+ }
+ if(!q.answer)response+=`<div class="notice spaced">原卷未附完整答案。可先思考，再到編輯頁補上答案。${act('補上答案','edit','quiet')}</div>`;
+ if(r)response+=`<div class="feedback ${r.ok?'good':'bad'}" role="status"><b>${objective(q)?(r.ok?'答對了':'答錯了'):(r.ok?'已記錄「會」':'已記錄「不會」')}</b><p>${objective(q)?'你選了 '+esc(r.choice)+'。當時正解　'+esc(r.answerText):''}${!r.ok?'　已加入錯題本。':''}</p></div>`;
+ if((r||seen)&&q.explanation)response+=`<div class="spaced"><h3>解析</h3><p class="preserve">${esc(q.explanation)}</p></div>`;
+ return `<div class="narrow">${head(MODES[ses.mode],act('練習範圍','setup','quiet'))}<div class="between meta"><span>${esc(scope)}</span><b>第 ${ses.index+1} / ${ses.ids.length} 題</b></div>${meter(Math.round((ses.index+1)*100/ses.ids.length),'本輪位置')}<article class="panel sectiongap" id="study-card"><div class="tagline">${badges.map(b=>`<span class="badge ${b==='有疑'?'warn':''}">${esc(b)}</span>`).join('')}</div><h2 class="question" lang="zh-Hans">${esc(q.stem)}</h2>${images?`<div class="images">${images}</div>`:''}${response}
+ <div class="navbuttons">${act('上一題','move','','-1',ses.index===0?'disabled':'')}${act(last?'本輪總覽':'下一題',last?'finish':'move','primary','1')}</div>
+ <div class="controls spaced">${act(icon('star')+(t.has('收藏')?' 已收藏':' 收藏'),'toggle','quiet','收藏',`aria-pressed="${t.has('收藏')}"`)}${act(icon('warn')+(t.has('有疑')?' 已標有疑':' 有疑'),'toggle','quiet','有疑',`aria-pressed="${t.has('有疑')}"`)}${act(icon('edit')+' 編輯','edit','quiet')}</div>
+ ${q.note?`<p class="preserve spaced">${icon('note')} ${esc(q.note)}</p>`:''}${sourceDetails(q,!!seen||!q.answer)}</article></div>`;
+}
+function summaryView(){
+ const s=state.session;if(!s)return homeView();const replies=Object.values(s.replies),miss=s.ids.filter(id=>!s.replies[id]).length,wrong=replies.filter(r=>!r.ok).length;
+ return `<div class="narrow">${head('本輪總覽')}<section class="panel stack"><h2>${MODES[s.mode]}</h2><p>共 ${s.ids.length} 題，已作答 ${replies.length} 題。答對 ${replies.length-wrong} 題，答錯 ${wrong} 題。</p>
+ ${meter(Math.round(replies.length*100/s.ids.length),'本輪已作答比例')}<p class="muted">尚有 ${miss} 題未記分。</p><div class="controls">${miss?act('前往未作答題','unanswered','primary'):''}${act('回看本輪','resume')}${act('另開一輪','setup')}${act('回首頁','home')}</div></section></div>`;
+}
+
+const textarea=(name,label,value,rows=3,extra='')=>`<label class="field">${label}<textarea name="${name}" rows="${rows}" ${extra}>${esc(value)}</textarea></label>`;
+const check=(name,text,yes)=>`<label class="check"><input type="checkbox" name="${name}" ${yes?'checked':''}>${text}</label>`;
+function beginEdit(id,err=null){
+ const src=err?.sources?.[0]||{},q=id?effective.get(id):{id:'custom-'+uuid(),bank:src.bank||'茶藝師',level:src.level||'三級',set:src.set||'自建',type:'short',stem:err?.stem||err?.raw||'',options:[],answer:'',explanation:'',confidence:err?'低':'高',tags:err?['有疑']:[],note:'',needsImage:false,sources:err?.sources||[]};
+ returnPage=page;edit={q:structuredClone(q),isNew:!id,errorId:err?.id||null,original:structuredClone(q)};changePage('editor');
+}
+function editorView(){
+ const q=edit.q,t=flags(q),obj=objective(q);
+ const typeInputs=edit.isNew?`<div class="grid2">${select('bank','題庫',items(BANKS),q.bank)}${select('level','級別',items(LEVELS),q.level)}${select('type','題型',Object.entries(TYPES),q.type)}<label class="field">試卷<input name="set" value="${esc(q.set)}" required></label></div>`:`<p class="meta">${esc(q.bank)} · ${esc(q.level)} · ${esc(TYPES[q.type])}</p>`;
+ const err=bank.parse_errors.find(e=>e.id===edit.errorId);
+ return `<div class="narrow">${head(edit.isNew?'新增題目':'編輯題目',act('取消','cancel-edit','quiet'))}<form id="edit-form" class="panel stack">
+ ${err?`<div class="notice"><b>${esc(err.reason)}</b><p class="preserve" lang="zh-Hans">${esc(err.raw)}</p></div>`:''}${typeInputs}
+ ${q.images?.length?`<div class="images">${pictureMarkup(q)}</div>`:''}
+ ${textarea('stem','題幹',q.stem,3,'required')}
+ ${obj?textarea('options','選項（每行一項，依 A、B、C 順序）',q.options.join('\n'),q.type==='tf'?2:4,'required'):''}
+ ${obj?`<label class="field">答案字母（缺答可留空）<input name="answer" value="${esc(q.answer)}" placeholder="A" maxlength="1" autocapitalize="characters" autocomplete="off"></label>`:textarea('answer','參考答案（缺答可留空）',q.answer,3)}
+ ${textarea('explanation','解析',q.explanation)}${textarea('note','我的筆記',q.note||'')}
+ ${select('confidence','答案信心',items(['高','中','低']),q.confidence)}
+ <div><h3>題目標記</h3><div class="controls">${check('star','收藏',t.has('收藏'))}${check('doubt','答案有疑',t.has('有疑'))}${check('image','需看圖',q.needsImage)}</div><small>填寫筆記後會自動加上「有筆記」。</small></div>
+ ${err?check('resolve','已核對並修正此段落',!!state.resolved[err.id]):''}
+ <div class="controls"><button class="primary" type="submit">儲存題目</button>${!edit.isNew&&state.overlay[q.id]?act('還原此題','revert','danger'):''}</div></form></div>`;
+}
+function readEdit(){
+ const f=new FormData($('#edit-form')),q=edit.q,newType=f.get('type')||q.type,tags=(q.tags||[]).filter(t=>!FLAGS.includes(t));
+ if(f.has('star'))tags.push('收藏');if(f.has('doubt'))tags.push('有疑');
+ return {...q,bank:f.get('bank')||q.bank,level:f.get('level')||q.level,set:String(f.get('set')||q.set).trim(),type:newType,
+ stem:String(f.get('stem')||'').trim(),options:String(f.get('options')||'').split('\n').map(s=>s.trim()).filter(Boolean),
+ answer:String(f.get('answer')||'').trim(),explanation:String(f.get('explanation')||'').trim(),note:String(f.get('note')||'').trim(),
+ confidence:f.get('confidence'),tags,needsImage:f.has('image')};
+}
+const editable=['stem','options','answer','explanation','confidence','tags','needsImage','note'];
+function requireValue(ok,msg){if(!ok)throw Error(msg)}
+function validateQuestion(q){
+ requireValue((q.note===undefined||typeof q.note==='string')&&typeof q.stem==='string'&&q.stem.trim()&&typeof q.answer==='string'&&Array.isArray(q.options),'請填寫題幹並檢查答案格式。');
+ requireValue(BANKS.includes(q.bank)&&LEVELS.includes(q.level)&&own(TYPES,q.type)&&typeof q.set==='string'&&q.set.trim(),'題庫、級別、試卷或題型無效。');
+ requireValue(['高','中','低'].includes(q.confidence)&&Array.isArray(q.tags)&&q.tags.every(s=>typeof s==='string')&&typeof q.explanation==='string'&&typeof q.needsImage==='boolean','請檢查信心與標記。');
+ if(objective(q)){requireValue(q.options.length>=2&&q.options.length<=26&&q.options.every(v=>typeof v==='string'&&v.trim()),'客觀題需要 2 至 26 個有效選項。');
+ if(q.type==='tf')requireValue(q.options.length===2,'判斷題需要兩個選項。');if(q.answer)requireValue(/^[A-Z]$/.test(q.answer)&&q.answer.charCodeAt(0)-65<q.options.length,'請填寫對應現有選項的答案字母。')}
+ else requireValue(q.options.length===0,'填空與問答題的選項應為空。');
+}
+async function saveEditor(){
+ const q=readEdit(),resolved=$('[name=resolve]')?.checked;
+ if(objective(q))q.answer=q.answer.toUpperCase();else q.options=[];
+ validateQuestion(q);if(resolved)requireValue(q.answer.trim(),'請補上答案後再標為已修正。');
+ await transact(st=>{
+  if(edit.isNew)st.custom[q.id]=q;else{
+   const original=base.get(q.id)||st.custom[q.id],now={...original,...st.overlay[q.id]};
+   const patch=Object.fromEntries(editable.filter(k=>!same(edit.original[k]??'',q[k]??'')).map(k=>[k,q[k]]));
+   for(const k of Object.keys(patch))requireValue(same(edit.original[k]??'',now[k]??'')||same(q[k],now[k]),'此題已在其他視窗修改，請重新開啟題目再編輯。');
+   setOverlay(st,q.id,patch);
+  }
+  if(!q.answer)for(const [k,id] of Object.entries(st.resolved))if(id===q.id)delete st.resolved[k];
+  if(edit.errorId){if(resolved)st.resolved[edit.errorId]=q.id;else delete st.resolved[edit.errorId]}
+ });
+ changePage(returnPage);toast('題目已儲存在這部裝置');
+}
+function errorsView(){
+ const errs=bank.parse_errors,open=errs.filter(e=>!state.resolved[e.id]),done=errs.filter(e=>state.resolved[e.id]),all=[...open,...done],per=10,total=Math.max(1,Math.ceil(all.length/per));
+ errorPage=Math.min(errorPage,total-1);
+ return `<div class="narrow">${head('解析待修',act('返回設定','settings','quiet'))}<p class="sub">待核對 ${open.length} 段 · 已修正 ${done.length} 段</p><div class="stack sectiongap">${all.slice(errorPage*per,(errorPage+1)*per).map(e=>`<section class="panel stack"><div class="between"><b>${esc(e.reason)}</b>${state.resolved[e.id]?'<span class="badge">已修正</span>':''}</div><p class="preserve" lang="zh-Hans">${esc(e.raw)}</p><p class="meta">${(e.sources||[]).map(s=>esc(shortSource(s))).join('<br>')}</p>${act('核對與修正','fix','',e.id)}</section>`).join('')||'<div class="panel">沒有待修段落。</div>'}</div>${total>1?`<div class="navbuttons">${act('上一頁','error-page','','-1',errorPage?'':'disabled')}<small style="text-align:center">${errorPage+1} / ${total}</small>${act('下一頁','error-page','','1',errorPage<total-1?'':'disabled')}</div>`:''}</div>`;
+}
+function settingsView(){
+ const n=bank.parse_errors.filter(e=>!state.resolved[e.id]).length;
+ const line=(title,detail,buttons)=>`<div class="settingsrow"><h3>${title}</h3><p>${detail}</p><div class="controls">${buttons}</div></div>`;
+ return `<div class="narrow">${head('設定')}<div class="stack">${pane('離線資料',
+ line('備份與還原',`上次匯出　${state.lastExport?stamp(state.lastExport):'尚未匯出'}。包含進度、標記、筆記、編輯、自建題與本輪練習。`,act('匯出全部','backup','primary')+act('匯入備份','import'))+
+ line('匯出可編輯題庫','把目前題目、已套用的修改與待修段落匯出為 bank.json。',act('匯出 bank.json','export-bank')))}
+ ${pane('題庫管理',line('自建題',`已新增 ${Object.keys(state.custom).length} 題。`,act('新增題目','new'))+line('解析待修',`還有 ${n} 段原文需要核對。`,act('查看待修清單','errors')))}
+ ${pane('顯示與儲存',`${select('theme','外觀',[['auto','跟隨系統'],['light','淺色'],['dark','深色']],state.theme)}<div class="settingsrow spaced"><h3>離線狀態</h3><p>${esc(offlineState)} · 題庫版本 ${esc(bank.version)}</p>${registration?act(waitingUpdate?'套用題庫更新':'檢查題庫更新',waitingUpdate?'apply-update':'check-update',''):''}</div>`+line('清除作答進度','清除作答次數、正確率、錯題本及本輪練習。題目、收藏和筆記會保留。',act('清除進度','clear','danger')))}</div></div>`;
+}
+
+const safeId=id=>typeof id==='string'&&/^(?:q|custom)-[a-zA-Z0-9_-]+$/.test(id);
+const countOk=n=>Number.isSafeInteger(n)&&n>=0;
+const dateOk=n=>Number.isSafeInteger(n)&&n>=0&&n<=8640000000000000;
+const allStrings=v=>Array.isArray(v)&&v.every(s=>typeof s==='string');
+function validateFilters(f){
+ requireValue(plain(f)&&['全部','茶藝師','評茶員'].includes(f.family)&&['全部',...BANKS].includes(f.bank)&&['全部',...LEVELS].includes(f.level)&&(f.type==='全部'||own(TYPES,f.type))&&own(MODES,f.mode)&&Array.isArray(f.flags)&&f.flags.every(v=>FLAGS.includes(v)),'備份中的篩選條件無效。');
+}
+function validateBackup(o){
+ requireValue(plain(o)&&o.format==='tea-practice-backup'&&o.schema===1&&plain(o.data),'請選擇由「匯出全部」產生的備份 JSON。');
+ const d=o.data;
+ requireValue(dateOk(d.createdAt)&&dateOk(d.lastExport)&&['auto','dark','light'].includes(d.theme),'備份日期或顯示設定無效。');validateFilters(d.filters);
+ for(const name of ['progress','overlay','custom','resolved'])requireValue(plain(d[name]),'備份缺少資料欄位 '+name);
+ const checkEntries=(m,fn)=>{for(const [id,v] of Object.entries(m)){requireValue(safeId(id)&&plain(v),'備份內含無效的題目識別碼或資料。');fn(id,v)}};
+ checkEntries(d.progress,(_id,p)=>requireValue(countOk(p.attempts)&&countOk(p.correct)&&p.correct<=p.attempts&&dateOk(p.lastAt)&&dateOk(p.due)&&countOk(p.box)&&p.box<=3&&typeof p.everWrong==='boolean'&&typeof p.inWrong==='boolean','作答紀錄格式無效。'));
+ checkEntries(d.custom,(id,q)=>{
+  requireValue(id.startsWith('custom-')&&id===q.id&&Array.isArray(q.sources)&&q.sources.every(s=>plain(s)&&(!s.options||allStrings(s.options)))&&(!q.images||Array.isArray(q.images)&&q.images.every(i=>plain(i)&&/^media\/[a-zA-Z0-9_-]+\.webp$/.test(i.src))),'自建題資料無效。');validateQuestion(q);
+ });
+ checkEntries(d.overlay,(id,p)=>{
+  for(const [key,v] of Object.entries(p)){
+   requireValue(editable.includes(key),'備份含有不支援的修改欄位。');
+   requireValue(key==='tags'||key==='options'?allStrings(v):key==='needsImage'?typeof v==='boolean':typeof v==='string','修改內容格式無效。');
+  }
+  const original=base.get(id)||d.custom[id];if(original)validateQuestion({...original,...p});
+ });
+ for(const [k,v] of Object.entries(d.resolved))requireValue(/^err-[\w-]+$/.test(k)&&safeId(v),'待修紀錄格式無效。');
+ if(d.session!==null){
+  const s=d.session;requireValue(plain(s)&&typeof s.token==='string'&&own(MODES,s.mode)&&Array.isArray(s.ids)&&s.ids.every(safeId)&&s.ids.length>0&&new Set(s.ids).size===s.ids.length&&countOk(s.index)&&s.index<s.ids.length&&typeof s.finished==='boolean','練習位置無效。');
+  for(const m of ['replies','drafts','revealed'])requireValue(plain(s[m]),'練習紀錄不完整。');
+  const ids=new Set(s.ids);
+  for(const [k,r] of Object.entries(s.replies))requireValue(ids.has(k)&&plain(r)&&typeof r.ok==='boolean'&&['choice','key','answerText'].every(v=>typeof r[v]==='string'),'本輪答案格式無效。');
+  for(const [k,v] of Object.entries(s.drafts))requireValue(ids.has(k)&&typeof v==='string','草稿格式無效。');
+  for(const [k,v] of Object.entries(s.revealed))requireValue(ids.has(k)&&v===true,'答案顯示紀錄無效。');
+ }
+ return Object.fromEntries(Object.keys(fresh()).map(k=>[k,d[k]]));
+}
+async function sendFile(name,body){
+ const file=new File([JSON.stringify(body,null,2)],name,{type:'application/json'});
+ if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return true}catch(e){if(e.name==='AbortError')return false;throw e}}
+ const uri=URL.createObjectURL(file),a=document.createElement('a');a.href=uri;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),60000);return true;
+}
+async function exportAll(){
+ const now=Date.now(),data=structuredClone(state);data.lastExport=now;
+ if(await sendFile(`茶習備份-${new Date(now).toISOString().slice(0,10)}.json`,{format:'tea-practice-backup',schema:1,bankVersion:bank.version,exportedAt:now,data})){
+  await transact(st=>{st.lastExport=now});render();toast('已匯出備份');
+ }
+}
+async function importFile(file){
+ const d=validateBackup(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+ if(!confirm(`以此備份取代本機資料？備份含 ${Object.keys(d.progress).length} 筆作答紀錄、${Object.keys(d.overlay).length} 筆修改、${Object.keys(d.custom).length} 題自建題。`))return;
+ await transact(st=>{Object.assign(st,d);reconcile(st)});setup=structuredClone(state.filters);changePage('settings');toast('已還原備份');
+}
+function reconcile(st){
+ const s=st.session;if(!s)return;
+ const currentId=s.ids[s.index],ids=s.ids.filter(id=>base.has(id)||own(st.custom,id));if(!ids.length){st.session=null;return}
+ if(ids.length!==s.ids.length){
+  const keep=new Set(ids);for(const k of ['replies','revealed','drafts'])for(const id of Object.keys(s[k]))if(!keep.has(id))delete s[k][id];
+  s.ids=ids;s.index=keep.has(currentId)?ids.indexOf(currentId):Math.min(s.index,ids.length-1);
+ }
+}
+
+function render(){
+ if(!state)return;nav();
+ const views={home:homeView,setup:setupView,practice:questionView,summary:summaryView,settings:settingsView,errors:errorsView,editor:editorView};
+ $('#main').innerHTML=views[page]();document.title=($('#main h1')?.textContent||'離線題庫')+' · 茶習';
+}
+function openSetup(f){setup=structuredClone(f);changePage('setup')}
+async function start(f){
+ const ids=makeQueue(f);if(!ids.length){openSetup(f);return}
+ if(state.session&&!state.session.finished&&!confirm('開始新一輪？上一輪的位置與草稿將被取代，累計作答紀錄會保留。'))return;
+ await transact(st=>{st.filters=structuredClone(f);st.session={token:uuid(),mode:f.mode,ids,index:0,replies:{},drafts:{},revealed:{},finished:false}});
+ changePage('practice');
+}
+function sessionEdit(fn){
+ const s=state.session;if(!s)return Promise.resolve();
+ const id=s.ids[s.index],token=s.token;return transact(st=>{const cur=st.session;requireValue(cur?.token===token&&cur.ids[cur.index]===id,'練習位置已在其他視窗更新，請重新開啟練習。');fn(cur,st,id)});
+}
+async function score(choice,isSelf=false){
+ const q=active(),draft=$('#draft')?.value;
+ if(!q||!q.answer)return;
+ await sessionEdit((s,st,id)=>{
+  if(s.replies[id])return;
+  const live={...(base.get(id)||st.custom[id]),...st.overlay[id]};
+  requireValue(same(live.answer,q.answer)&&same(live.options,q.options),'答案已在其他視窗修改，請重開此題。');
+  if(isSelf){if(!s.revealed[id]||objective(q))return;s.drafts[id]=draft??s.drafts[id]??''}else if(!objective(q)||!q.options[choice.charCodeAt(0)-65])return;
+  const ok=isSelf?choice==='yes':choice===q.answer;
+  s.replies[id]={choice,key:q.answer,ok,answerText:answerText(q)};
+  record(st,id,ok,s.mode,Date.now());
+ });render();
+}
+async function move(by){
+ const s=state.session;if(!s)return;const idx=s.index+by;if(idx<0||idx>=s.ids.length)return;
+ await sessionEdit(cur=>cur.index=idx);changePage('practice');
+}
+function afterEditor(){if(returnPage==='settings'||returnPage==='errors')return returnPage;return 'practice'}
+async function action(a,v){
+ if(page==='editor'&&['home','setup','wrong','settings','cancel-edit'].includes(a)&&!confirm('離開編輯頁？尚未儲存的輸入將會捨棄。'))return;
+ switch(a){
+ case 'home':case 'settings':case 'errors':changePage(a);break;
+ case 'setup':openSetup(state.filters);break;
+ case 'wrong':openSetup({...defaults(),mode:'wrong'});break;
+ case 'bank':openSetup({...defaults(),family:v==='茶藝師'?'茶藝師':'評茶員',bank:v});break;
+ case 'resume':changePage('practice');break;
+ case 'start-all':await start(defaults());break;
+ case 'start':await start(setup);break;
+ case 'mode':setup.mode=v;render();break;
+ case 'filter-flag':setup.flags=setup.flags.includes(v)?setup.flags.filter(z=>z!==v):[...setup.flags,v];render();break;
+ case 'reset-filters':setup={...defaults(),mode:setup.mode};render();break;
+ case 'choice':await score(v);break;
+ case 'self':await score(v,true);break;
+ case 'move':await move(Number(v));break;
+ case 'reveal':{const val=$('#draft')?.value||'';await sessionEdit((s,_st,id)=>{s.drafts[id]=val;s.revealed[id]=true});render();break}
+ case 'toggle':{const id=active().id;await transact(st=>{const q={...(base.get(id)||st.custom[id]),...st.overlay[id]},tags=new Set(q.tags);if(tags.has(v))tags.delete(v);else tags.add(v);setOverlay(st,id,{tags:[...tags]})});render();break}
+ case 'finish':await sessionEdit(s=>s.finished=true);changePage('summary');break;
+ case 'unanswered':{await sessionEdit(s=>{const i=s.ids.findIndex(id=>!s.replies[id]);if(i!==-1){s.index=i;s.finished=false}});changePage('practice');break}
+ case 'edit':{const id=active().id;const e=bank.parse_errors.find(x=>x.questionId===id&&!state.resolved[x.id]);beginEdit(id,e);break}
+ case 'new':beginEdit(null);break;
+ case 'fix':{const e=bank.parse_errors.find(e=>e.id===v);const id=e.questionId||state.resolved[v];beginEdit(effective.has(id)?id:null,e);break}
+ case 'cancel-edit':changePage(afterEditor());break;
+ case 'revert':{const id=edit.q.id;if(!confirm('還原此題的題幹、答案、標記和筆記？作答紀錄會保留。'))break;
+ await transact(st=>{delete st.overlay[id];for(const [k,x] of Object.entries(st.resolved))if(x===id)delete st.resolved[k]});
+ changePage(afterEditor());toast('已還原此題');break}
+ case 'error-page':errorPage+=Number(v);changePage('errors');break;
+ case 'backup':await exportAll();break;
+ case 'check-update':{
+  if(!registration)break;
+  try{await registration.update();toast(registration.waiting?'新版已就緒，可套用更新':registration.installing?'正在下載新版題庫':'目前使用最新版本')}catch{toast('無法檢查更新，請確認網路連線')}
+  waitingUpdate=!!registration.waiting;render();break;
+ }
+ case 'apply-update':{
+  if(!registration?.waiting){toast('請重新檢查更新');break}
+  navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+  registration.waiting.postMessage({type:'activate-update'});break;
+ }
+ case 'export-bank':{const errors=bank.parse_errors.filter(e=>!state.resolved[e.id]);if(await sendFile('bank.json',{...bank,questions:ordered,parse_errors:errors}))toast('已匯出可編輯題庫');break}
+ case 'import':$('#import-file').click();break;
+ case 'clear':if(!confirm('清除全部作答進度及錯題本？'))break;if(!confirm('再次確認：確定清除這部裝置的作答紀錄？'))break;await transact(st=>{st.progress={};st.session=null});render();toast('已清除作答進度');break;
+ }
+}
+async function guarded(fn){if(busy)return;busy=true;try{await fn()}catch(e){alertError(e)}finally{busy=false}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(b&&!b.disabled)guarded(()=>action(b.dataset.act,b.dataset.v))});
+document.addEventListener('submit',ev=>{if(ev.target.id==='edit-form'){ev.preventDefault();guarded(saveEditor)}});
+document.addEventListener('change',ev=>{const el=ev.target;
+ if(el.id==='import-file'){const file=el.files?.[0];el.value='';if(file)guarded(()=>importFile(file));return}
+ if(page==='setup'&&el.tagName==='SELECT'){setup[el.name]=el.value;if(el.name==='family')setup.bank='全部';render();return}
+ if(el.name==='theme')guarded(async()=>{await transact(st=>st.theme=el.value);render()});
+ if(page==='editor'&&el.name==='type'){const old=edit.q.type;edit.q=readEdit();if(old!==edit.q.type){edit.q.answer='';edit.q.options=edit.q.type==='tf'?['正确','错误']:edit.q.type==='single'?['','']:[]}render()}
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='draft'){const val=ev.target.value;sessionEdit((s,_st,id)=>{if(!s.revealed[id])s.drafts[id]=val}).catch(alertError)}});
+let touch=null;
+document.addEventListener('touchstart',ev=>{touch=null;if(page!=='practice'||ev.touches.length!==1||ev.target.closest('textarea,input,select,summary,details,nav,header')||!ev.target.closest('#main'))return;const p=ev.touches[0];if(p.clientX>20&&p.clientX<window.innerWidth-20)touch=[p.clientX,p.clientY]},{passive:true});
+document.addEventListener('touchend',ev=>{if(!touch||page!=='practice')return;const p=ev.changedTouches[0],dx=p.clientX-touch[0],dy=p.clientY-touch[1];touch=null;if(Math.abs(dx)>56&&Math.abs(dx)>2*Math.abs(dy)){if(ev.cancelable)ev.preventDefault();guarded(()=>move(dx<0?1:-1))}},{passive:false});
+document.addEventListener('touchcancel',()=>touch=null);
+document.addEventListener('keydown',ev=>{if(page!=='practice'||ev.target.closest('input,textarea,select,button,summary')||ev.ctrlKey||ev.metaKey||ev.altKey)return;if(['ArrowRight','ArrowLeft'].includes(ev.key)){ev.preventDefault();guarded(()=>move(ev.key==='ArrowRight'?1:-1))}});
+bus?.addEventListener('message',async()=>{if(!db||!state||busy)return;try{await refreshState();if(page!=='editor'&&document.activeElement?.id!=='draft')render()}catch(e){alertError(e)}});
+async function offline(){
+ const display=(msg,ready=false)=>{offlineState=msg;canOffline=ready;if(state){nav();if(page==='settings')render()}};
+ if(!('serviceWorker' in navigator)||!window.isSecureContext){display('離線安裝需要 HTTPS');return}
+ try{
+  const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  registration=reg;waitingUpdate=!!reg.waiting;
+  const watch=w=>{if(w)w.addEventListener('statechange',()=>{
+   if(w.state==='redundant'&&!reg.active)display('離線儲存失敗，請連網重開');
+   if(w.state==='installed'&&reg.active){waitingUpdate=true;display('有新版可套用',true)}
+  })};
+  watch(reg.installing);reg.addEventListener('updatefound',()=>watch(reg.installing));
+  await navigator.serviceWorker.ready;display(waitingUpdate?'有新版可套用':'離線已就緒',true);
+ }catch{display('離線儲存失敗，請連網重開')}
+}
+async function init(){
+ try{
+  const r=await fetch('./bank.json');if(!r.ok)throw Error('無法讀取 bank.json');bank=await r.json();
+  if(!Array.isArray(bank.questions)||!Array.isArray(bank.parse_errors))throw Error('題庫格式無效');
+  base=new Map(bank.questions.map(q=>[q.id,q]));db=await openDB();await transact(reconcile);
+  setup=structuredClone(state.filters);render();offline();
+ }catch(e){$('#main').innerHTML=`<div class="narrow panel stack"><h1>無法開啟題庫</h1><p>請用 Safari 開啟已部署的 HTTPS 網址，首次使用需連網並允許本機儲存。</p><p>${esc(e.message)}</p><button id="retry">重新開啟</button></div>`;$('#retry').onclick=()=>location.reload()}
+}
+init();</script></body></html>
